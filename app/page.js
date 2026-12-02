@@ -121,6 +121,12 @@ export default function Home() {
 						<h1 className="text-light_text font-bold flex justify-center items-center gap-2"><Image src="images/icons/discord.svg" width={20} height={20} alt={"discord"} unoptimized />Discord</h1>
 					</Link>
 				</div>
+
+				<Link href={"https://notes.excs.uk"} target="_blank" className="w-full h-fit p-8 bg-primary rounded-xl flex flex-col gap-2 border border-secondary hover:border-accent cursor-pointer transition-all duration-200">
+					<h1 className="text-accent text-4xl max-xl:text-2xl font-extrabold">Revision notes</h1>
+					<h1 className="text-light_text text-2xl max-xl:text-lg font-bold">Student-written lecture notes for Computer Science modules at Exeter, at notes.excs.uk.</h1>
+					<h1 className="text-light_text text-lg max-xl:text-base">These notes are unofficial and are not endorsed by the University or by EXCS as correct.</h1>
+				</Link>
 			</div>
 
 			{/* whats new page */}
