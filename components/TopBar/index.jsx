@@ -5,7 +5,7 @@ import Link from "next/link";
 
 // icons
 import { FiExternalLink } from "react-icons/fi";
-import { LuPartyPopper } from "react-icons/lu";
+import { LuBookOpen, LuPartyPopper } from "react-icons/lu";
 import { PiScroll } from "react-icons/pi";
 import { BsFillPeopleFill } from "react-icons/bs";
 
@@ -38,6 +38,13 @@ export function TopBar() {
 						<LuPartyPopper className="text-light_text" size={24} />
 					</div>
 
+				</Link>
+
+				<Link href={"https://notes.excs.uk"} target={"_blank"} className="px-4 xl:w-fit xl:h-full max-xl:w-8 max-xl:h-8 max-xl:aspect-square p-1 rounded-lg border border-secondary bg-primary flex justify-center items-center hover:border-accent cursor-pointer transition-all duration-200">
+					<div className="flex gap-1 justify-center items-center">
+						<h1 className="text-light_text max-xl:hidden font-bold">Revision notes</h1>
+						<LuBookOpen className="text-light_text" size={24} />
+					</div>
 				</Link>
 
 				<Link href={"https://my.exeterguild.com/groups/QRM97/computer-science-society/memberships"} target={"_blank"} className="px-4 xl:w-fit xl:h-full max-xl:w-8 max-xl:h-8 max-xl:aspect-square p-1 rounded-lg border border-secondary bg-primary flex justify-center items-center hover:border-accent cursor-pointer transition-all duration-200">
