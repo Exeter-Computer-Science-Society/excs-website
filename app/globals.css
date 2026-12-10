@@ -125,34 +125,6 @@ body::-webkit-scrollbar-thumb:hover {
     animation: hero-glitch-text-purple 6.5s infinite linear;
 }
 
-.hero-glitch-mark {
-    position: relative;
-    width: 100%;
-}
-
-.hero-glitch-mark__layer {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.hero-glitch-mark__layer--green {
-    animation: hero-glitch-slice-green 6.5s infinite linear;
-}
-
-.hero-glitch-mark__layer--green img {
-    filter: url("#hero-glitch-green");
-}
-
-.hero-glitch-mark__layer--purple {
-    animation: hero-glitch-slice-purple 6.5s infinite linear;
-}
-
-.hero-glitch-mark__layer--purple img {
-    filter: url("#hero-glitch-purple");
-}
-
 @keyframes hero-glitch-pill {
     0%,
     82%,
@@ -232,72 +204,13 @@ body::-webkit-scrollbar-thumb:hover {
     }
 }
 
-@keyframes hero-glitch-slice-green {
-    0%,
-    82%,
-    90%,
-    100% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0);
-        clip-path: inset(0 0 100% 0);
-    }
-    82.2%,
-    84.2% {
-        opacity: 0.9;
-        transform: translate3d(-3px, 0, 0);
-        clip-path: inset(8% 0 62% 0);
-    }
-    84.4%,
-    86.6% {
-        opacity: 0.85;
-        transform: translate3d(3px, 0, 0);
-        clip-path: inset(40% 0 28% 0);
-    }
-    86.8%,
-    89.6% {
-        opacity: 0.8;
-        transform: translate3d(-2px, 1px, 0);
-        clip-path: inset(68% 0 6% 0);
-    }
-}
-
-@keyframes hero-glitch-slice-purple {
-    0%,
-    82.6%,
-    90.4%,
-    100% {
-        opacity: 0;
-        transform: translate3d(0, 0, 0);
-        clip-path: inset(0 0 100% 0);
-    }
-    82.8%,
-    85% {
-        opacity: 0.9;
-        transform: translate3d(3px, 0, 0);
-        clip-path: inset(20% 0 48% 0);
-    }
-    85.2%,
-    87.4% {
-        opacity: 0.85;
-        transform: translate3d(-4px, 0, 0);
-        clip-path: inset(52% 0 14% 0);
-    }
-    87.6%,
-    90% {
-        opacity: 0.75;
-        transform: translate3d(2px, -1px, 0);
-        clip-path: inset(2% 0 76% 0);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .hero-glitch-pill {
         animation: none;
         filter: none;
     }
 
-    .hero-glitch-text__slice,
-    .hero-glitch-mark__layer {
+    .hero-glitch-text__slice {
         animation: none;
         opacity: 0;
         clip-path: none;
@@ -306,53 +219,181 @@ body::-webkit-scrollbar-thumb:hover {
     }
 }
 
-/* ExeHacks toast: retro window, bottom-right.
-   On a narrow screen it sits along the bottom edge. */
+/* Hero terminal. The pixel wordmark's wording, typed out.
+   A hidden copy reserves the full line so the caret does not shove
+   the heading sideways while it types. */
+.hero-terminal {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    max-width: 100%;
+}
+
+.hero-terminal__host {
+    margin: 0;
+    color: var(--accent-colour);
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(0.72rem, 1.5vw, 0.95rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
+.hero-terminal__line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    max-width: 100%;
+    margin: 0;
+    color: #fafafa;
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(1rem, 4.05vw, 3.55rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.hero-terminal__prompt {
+    color: var(--accent-colour);
+    flex: none;
+}
+
+.hero-terminal__slot {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.hero-terminal__reserve {
+    visibility: hidden;
+    white-space: nowrap;
+}
+
+.hero-terminal__typed {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    overflow: hidden;
+    width: 0;
+    white-space: nowrap;
+    border-right: 0.55em solid var(--accent-colour);
+    box-sizing: content-box;
+    animation:
+        hero-terminal-type 1.7s steps(24, end) 0.4s forwards,
+        hero-terminal-caret 1.05s steps(1, end) infinite;
+}
+
+@keyframes hero-terminal-type {
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes hero-terminal-caret {
+    0%,
+    49% {
+        border-right-color: var(--accent-colour);
+    }
+    50%,
+    100% {
+        border-right-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-terminal__typed {
+        animation: none;
+        width: 100%;
+        border-right-color: var(--accent-colour);
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-terminal__line {
+        font-size: clamp(0.78rem, 3.55vw, 1rem);
+    }
+}
+
+/* ExeHacks banner: retro window in the hero, under the terminal line.
+   The readable text stays put. Green and purple slices, a tear, and
+   the frame glitch in short bursts. */
 .exehacks-toast {
-    position: fixed;
-    z-index: 60;
-    right: 1.25rem;
-    bottom: max(1.25rem, env(safe-area-inset-bottom));
-    width: 22.5rem;
-    max-width: calc(100vw - 2rem);
+    position: relative;
+    z-index: 40;
+    width: min(40rem, 100%);
     display: flex;
     flex-direction: column;
     background: var(--primary-colour);
     color: var(--text-middle-colour);
     border: 1px solid #4ADE80;
     border-radius: 2px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(168, 85, 247, 0.18);
     overflow: hidden;
+    animation: exehacks-frame 3.4s infinite linear;
 }
 
-.exehacks-toast--enter {
-    animation:
-        exehacks-toast-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards,
-        exehacks-toast-glitch 0.42s linear 0.5s forwards;
+.exehacks-toast__scan {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.16) 0px,
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    opacity: 0.45;
+}
+
+.exehacks-toast__tear {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    height: 14px;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, transparent, #4ADE80 12%, #fafafa 50%, #A855F7 88%, transparent);
+    animation: exehacks-tear 3.4s infinite linear;
 }
 
 .exehacks-toast__bar {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    min-height: 2rem;
-    padding: 0.4rem 0.45rem 0.4rem 0.7rem;
+    min-height: 2.35rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.85rem;
     background: #A855F7;
     color: #141414;
+    animation: exehacks-bar 3.4s infinite linear;
 }
 
 .exehacks-toast__title {
+    position: relative;
     margin: 0;
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.35;
     letter-spacing: 0;
+    text-shadow: 2px 0 #4ADE80, -2px 0 #141414;
 }
 
 .exehacks-toast__close {
+    position: relative;
+    z-index: 5;
     flex: none;
-    width: 1.6rem;
-    height: 1.6rem;
+    width: 1.75rem;
+    height: 1.75rem;
     border: 1px solid #141414;
     background: transparent;
     color: #141414;
@@ -371,19 +412,22 @@ body::-webkit-scrollbar-thumb:hover {
 }
 
 .exehacks-toast__body {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.75rem;
+    gap: 0.9rem;
+    padding: 0.9rem;
 }
 
 .exehacks-toast__thumb {
-    width: 5.25rem;
-    height: 3.5rem;
+    width: 7.25rem;
+    height: 4.6rem;
     flex: none;
     object-fit: cover;
     object-position: center;
     border: 1px solid #4ADE80;
+    animation: exehacks-thumb 3.4s infinite linear;
 }
 
 .exehacks-toast__copy {
@@ -423,52 +467,207 @@ body::-webkit-scrollbar-thumb:hover {
     outline-offset: 2px;
 }
 
-@keyframes exehacks-toast-in {
-    from {
-        opacity: 0;
-        transform: translateY(calc(100% + 1.5rem));
+.exehacks-glitch-text {
+    position: relative;
+}
+
+.exehacks-glitch-text::before,
+.exehacks-glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.exehacks-glitch-text--on-purple::before {
+    color: #4ADE80;
+    animation: exehacks-slice-a 3.4s infinite linear;
+}
+
+.exehacks-glitch-text--on-purple::after {
+    color: #fafafa;
+    animation: exehacks-slice-b 3.4s infinite linear;
+}
+
+
+@keyframes exehacks-frame {
+    0%,
+    68%,
+    100% {
+        transform: none;
+        border-color: #4ADE80;
+        filter: none;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    71% {
+        transform: translate3d(-6px, 0, 0);
+        border-color: #A855F7;
+        filter: drop-shadow(-5px 0 #4ADE80) drop-shadow(5px 0 #A855F7);
+    }
+    76% {
+        transform: translate3d(7px, 0, 0);
+        border-color: #fafafa;
+        filter: drop-shadow(6px 0 #A855F7) drop-shadow(-4px 0 #4ADE80);
+    }
+    82% {
+        transform: translate3d(-4px, 1px, 0);
+        border-color: #4ADE80;
+        filter: drop-shadow(-6px 0 #4ADE80) drop-shadow(4px 0 #A855F7);
+    }
+    88% {
+        transform: translate3d(2px, 0, 0);
+        border-color: #A855F7;
+        filter: none;
     }
 }
 
-@keyframes exehacks-toast-glitch {
+@keyframes exehacks-bar {
     0%,
+    72%,
     100% {
-        transform: translateY(0);
+        background: #A855F7;
+    }
+    76% {
+        background: #4ADE80;
+    }
+    82% {
+        background: #7c3aed;
+    }
+    88% {
+        background: #A855F7;
+    }
+}
+
+@keyframes exehacks-tear {
+    0%,
+    68%,
+    92%,
+    100% {
+        opacity: 0;
+        top: 2%;
+    }
+    72% {
+        opacity: 0.85;
+        top: 4%;
+    }
+    80% {
+        opacity: 0.7;
+        top: 14%;
+    }
+    88% {
+        opacity: 0.35;
+        top: 8%;
+    }
+}
+
+@keyframes exehacks-thumb {
+    0%,
+    68%,
+    100% {
+        transform: none;
         filter: none;
     }
-    25% {
-        transform: translate(-2px, 0);
-        filter: drop-shadow(-2px 0 #4ADE80) drop-shadow(2px 0 #A855F7);
+    72% {
+        transform: translate3d(-8px, 0, 0);
+        filter: hue-rotate(70deg) saturate(1.8);
     }
-    50% {
-        transform: translate(2px, 1px);
-        filter: drop-shadow(3px 0 #A855F7) drop-shadow(-2px 0 #4ADE80);
+    78% {
+        transform: translate3d(8px, 1px, 0);
+        filter: hue-rotate(-30deg) contrast(1.2);
     }
-    75% {
-        transform: translate(-1px, 0);
-        filter: drop-shadow(-3px 0 #4ADE80) drop-shadow(1px 0 #A855F7);
+    84% {
+        transform: translate3d(-5px, -1px, 0);
+        filter: none;
+    }
+}
+
+@keyframes exehacks-slice-a {
+    0%,
+    66%,
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+    70%,
+    78% {
+        opacity: 1;
+        transform: translate3d(-14px, 1px, 0);
+        clip-path: inset(8% 0 38% 0);
+    }
+    79%,
+    88% {
+        opacity: 1;
+        transform: translate3d(12px, 0, 0);
+        clip-path: inset(55% 0 4% 0);
+    }
+}
+
+@keyframes exehacks-slice-b {
+    0%,
+    68%,
+    100% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+    72%,
+    80% {
+        opacity: 1;
+        transform: translate3d(14px, 0, 0);
+        clip-path: inset(40% 0 10% 0);
+    }
+    81%,
+    90% {
+        opacity: 0.95;
+        transform: translate3d(-8px, -1px, 0);
+        clip-path: inset(4% 0 58% 0);
     }
 }
 
 @media (max-width: 640px) {
-    .exehacks-toast {
-        left: 0.75rem;
-        right: 0.75rem;
-        bottom: max(0.75rem, env(safe-area-inset-bottom));
-        width: auto;
-        max-width: none;
+    .exehacks-toast__title {
+        font-size: 11px;
+    }
+
+    .exehacks-toast__thumb {
+        width: 5.25rem;
+        height: 3.5rem;
+    }
+
+    .exehacks-toast__body {
+        gap: 0.7rem;
+        padding: 0.7rem;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .exehacks-toast--enter {
+    .exehacks-toast,
+    .exehacks-toast__bar,
+    .exehacks-toast__thumb,
+    .exehacks-toast__tear,
+    .exehacks-glitch-text--on-purple::before,
+    .exehacks-glitch-text--on-purple::after {
         animation: none;
-        opacity: 1;
         transform: none;
         filter: none;
+    }
+
+    .exehacks-toast {
+        border-color: #4ADE80;
+        opacity: 1;
+    }
+
+    .exehacks-toast__bar {
+        background: #A855F7;
+    }
+
+    .exehacks-toast__tear,
+    .exehacks-glitch-text::before,
+    .exehacks-glitch-text::after {
+        opacity: 0;
+        clip-path: none;
     }
 }
