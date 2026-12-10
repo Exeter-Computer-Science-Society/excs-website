@@ -13,7 +13,8 @@ const pixel = Press_Start_2P({
 
 const DISMISS_KEY = "exehacks-2027-toast-dismissed"
 const DISMISS_FOR_MS = 7 * 24 * 60 * 60 * 1000
-const ENTER_DELAY_MS = 1500
+const TITLE = ".EXEHACKS 2027"
+const DETAIL = "24h hackathon, 6-7 Feb, Exeter"
 
 function dismissedRecently() {
 	try {
@@ -26,22 +27,10 @@ function dismissedRecently() {
 }
 
 export function ExeHacksToast() {
-	const [open, setOpen] = useState(false)
-	const [reduceMotion, setReduceMotion] = useState(false)
+	const [open, setOpen] = useState(true)
 
 	useEffect(() => {
-		if (dismissedRecently()) return
-
-		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-		setReduceMotion(reduce)
-
-		if (reduce) {
-			setOpen(true)
-			return
-		}
-
-		const timer = window.setTimeout(() => setOpen(true), ENTER_DELAY_MS)
-		return () => window.clearTimeout(timer)
+		if (dismissedRecently()) setOpen(false)
 	}, [])
 
 	function dismiss() {
@@ -57,12 +46,19 @@ export function ExeHacksToast() {
 
 	return (
 		<aside
-			className={reduceMotion ? "exehacks-toast" : "exehacks-toast exehacks-toast--enter"}
+			className="exehacks-toast"
 			role="status"
 			aria-label="ExeHacks 2027"
 		>
+			<div className="exehacks-toast__scan" aria-hidden="true" />
+			<div className="exehacks-toast__tear" aria-hidden="true" />
 			<div className="exehacks-toast__bar">
-				<p className={`exehacks-toast__title ${pixel.className}`}>.EXEHACKS 2027</p>
+				<p
+					className={`exehacks-toast__title exehacks-glitch-text exehacks-glitch-text--on-purple ${pixel.className}`}
+					data-text={TITLE}
+				>
+					{TITLE}
+				</p>
 				<button
 					type="button"
 					className="exehacks-toast__close"
@@ -82,7 +78,7 @@ export function ExeHacksToast() {
 					unoptimized
 				/>
 				<div className="exehacks-toast__copy">
-					<p>24h hackathon, 6-7 Feb, Exeter</p>
+					<p>{DETAIL}</p>
 					<Link href="https://exehacks.excs.uk" target="_blank" className="exehacks-toast__cta">
 						Apply / Learn more
 					</Link>
