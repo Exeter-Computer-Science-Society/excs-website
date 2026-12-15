@@ -472,3 +472,372 @@ body::-webkit-scrollbar-thumb:hover {
         filter: none;
     }
 }
+
+/* Christmas tree. Terminal card on the homepage, full-viewport stage at /christmas.
+   The glyph grid matches scripts/ascii_tree.py. */
+.xmas-card {
+    background: var(--primary-colour);
+    border: 1px solid var(--secondary-colour);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.xmas-card__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.9rem;
+    background: #161616;
+    border-bottom: 1px solid var(--secondary-colour);
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.xmas-card__dots {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.xmas-card__dots i {
+    display: block;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+}
+
+.xmas-card__dots i:nth-child(1) { background: #ff5f57; }
+.xmas-card__dots i:nth-child(2) { background: #febc2e; }
+.xmas-card__dots i:nth-child(3) { background: #28c840; }
+
+.xmas-card__title {
+    color: var(--accent-colour);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+}
+
+.xmas-stage {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(94, 254, 0, 0.1), transparent 42%),
+        radial-gradient(ellipse at 50% 80%, rgba(168, 85, 247, 0.08), transparent 36%),
+        var(--bg-colour);
+    box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.5);
+}
+
+.xmas-back {
+    position: absolute;
+    z-index: 5;
+    top: max(0.85rem, env(safe-area-inset-top));
+    left: max(0.9rem, env(safe-area-inset-left));
+    color: rgba(94, 254, 0, 0.8);
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.xmas-back:hover {
+    color: var(--accent-colour);
+}
+
+.xmas-back:focus-visible {
+    outline: 2px solid var(--accent-colour);
+    outline-offset: 3px;
+}
+
+.xmas-scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.xmas-scene--card {
+    gap: 0.85rem;
+    padding: 1.15rem 0.75rem 1.2rem;
+}
+
+.xmas-scene--stage {
+    height: 100%;
+    gap: clamp(0.35rem, 1.5vh, 1rem);
+    padding: 7vh 5vw 8vh;
+}
+
+.xmas-host {
+    margin: 0;
+    color: var(--accent-colour);
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(0.75rem, 1.5vh, 1rem);
+    letter-spacing: 0.12em;
+}
+
+.xmas-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.xmas-snowflake {
+    position: absolute;
+    top: 0;
+    color: #f3f7fb;
+    line-height: 1;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+    will-change: transform;
+    animation-name: xmas-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.xmas-tree,
+.xmas-greet,
+.xmas-host {
+    position: relative;
+    z-index: 2;
+}
+
+.xmas-tree {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
+    letter-spacing: 0;
+    line-height: 1.12;
+    user-select: none;
+}
+
+.xmas-scene--card .xmas-tree {
+    font-size: clamp(12px, 2.6vw, 16px);
+}
+
+.xmas-scene--stage .xmas-tree {
+    font-size: clamp(13px, min(2.35vh, 5.2vw), 44px);
+}
+
+.xmas-row {
+    display: block;
+    white-space: pre;
+}
+
+.xmas-branch {
+    color: #3ddc84;
+}
+
+.xmas-trunk {
+    color: #d0924e;
+}
+
+.xmas-star {
+    color: #ffe566;
+    font-weight: 700;
+    text-shadow: 0 0 8px #fff6cc, 0 0 16px #ffd166, 0 0 28px #ff9f1c;
+    animation: xmas-star 1.35s ease-in-out infinite;
+}
+
+.xmas-light {
+    animation-name: xmas-twinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+.xmas-ornament {
+    animation: xmas-ornament 1.8s ease-in-out infinite;
+}
+
+.xmas-ornament--gold { color: #ffbf47; }
+.xmas-ornament--red { color: #ff4d6d; }
+
+.xmas-tinsel {
+    color: #ffe08a;
+    animation: xmas-tinsel 1.6s ease-in-out infinite;
+}
+
+.xmas-greet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.28rem;
+    max-width: 100%;
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    text-align: center;
+}
+
+.xmas-scene--card .xmas-greet {
+    font-size: clamp(12px, 1.7vw, 15px);
+}
+
+.xmas-scene--stage .xmas-greet {
+    font-size: clamp(14px, 1.65vh, 26px);
+}
+
+.xmas-cmd {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    margin: 0;
+    color: #f4f4f5;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.xmas-prompt {
+    color: var(--accent-colour);
+}
+
+.xmas-slot {
+    position: relative;
+    display: inline-block;
+}
+
+.xmas-reserve {
+    visibility: hidden;
+    white-space: pre;
+}
+
+.xmas-typed {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    overflow: hidden;
+    white-space: pre;
+    border-right: 0.55em solid var(--accent-colour);
+    box-sizing: content-box;
+    animation:
+        xmas-type 2.4s steps(25, end) 0.35s forwards,
+        xmas-caret 1.05s steps(1, end) infinite;
+}
+
+.xmas-sub {
+    margin: 0;
+    color: var(--text-middle-colour);
+    opacity: 0;
+    animation: xmas-fade 0.45s ease 2.85s forwards;
+}
+
+.xmas-sub--late {
+    animation-delay: 3.25s;
+}
+
+.xmas-sub a {
+    color: #e9d5ff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(233, 213, 255, 0.55);
+}
+
+.xmas-sub a:hover {
+    color: var(--accent-colour);
+    border-bottom-color: var(--accent-colour);
+}
+
+.xmas-sub a:focus-visible,
+.xmas-more a:focus-visible {
+    outline: 2px solid var(--accent-colour);
+    outline-offset: 3px;
+}
+
+.xmas-more {
+    margin: 0.45rem 0 0;
+}
+
+.xmas-more a {
+    color: var(--accent-colour);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(94, 254, 0, 0.45);
+}
+
+.xmas-more a:hover {
+    border-bottom-color: var(--accent-colour);
+}
+
+@keyframes xmas-fall {
+    from { transform: translate3d(0, -12vh, 0); }
+    to { transform: translate3d(var(--drift, 10px), 110vh, 0); }
+}
+
+@keyframes xmas-twinkle {
+    0%, 100% { opacity: 1; filter: brightness(1.55); }
+    40% { opacity: 0.28; filter: brightness(0.55); }
+    70% { opacity: 0.95; filter: brightness(1.25); }
+}
+
+@keyframes xmas-star {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 8px #fff6cc, 0 0 18px #ffd166, 0 0 32px #ff9f1c;
+    }
+    48%, 62% {
+        opacity: 0.4;
+        text-shadow: 0 0 2px #ffd166;
+    }
+}
+
+@keyframes xmas-ornament {
+    0%, 100% { filter: brightness(0.8); text-shadow: none; }
+    50% { filter: brightness(1.45); text-shadow: 0 0 8px currentColor; }
+}
+
+@keyframes xmas-tinsel {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; text-shadow: 0 0 10px #ffe08a; }
+}
+
+@keyframes xmas-type {
+    to { width: 100%; }
+}
+
+@keyframes xmas-caret {
+    0%, 49% { border-right-color: var(--accent-colour); }
+    50%, 100% { border-right-color: transparent; }
+}
+
+@keyframes xmas-fade {
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-light,
+    .xmas-star,
+    .xmas-ornament,
+    .xmas-tinsel,
+    .xmas-typed,
+    .xmas-sub,
+    .xmas-snowflake {
+        animation: none;
+    }
+
+    .xmas-snow {
+        display: none;
+    }
+
+    .xmas-star {
+        opacity: 1;
+        text-shadow: 0 0 8px #ffd166, 0 0 16px #ff9f1c;
+    }
+
+    .xmas-light,
+    .xmas-ornament,
+    .xmas-tinsel {
+        opacity: 1;
+        filter: none;
+    }
+
+    .xmas-typed {
+        width: 100%;
+        border-right-color: var(--accent-colour);
+    }
+
+    .xmas-sub {
+        opacity: 1;
+    }
+}

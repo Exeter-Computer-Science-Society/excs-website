@@ -9,6 +9,7 @@ import { Committee } from "@/components/Committee";
 import { FlyingTriangles } from "@/components/FlyingTriangles";
 import { NewList } from "@/components/NewList";
 import { ExeHacksToast } from "@/components/ExeHacksToast";
+import { ChristmasTree } from "@/components/ChristmasTree";
 
 // icons
 import { IoMdArrowDropright } from "react-icons/io";
@@ -90,6 +91,8 @@ export default function Home() {
 
 			{/* about */}
 			<div className="flex flex-col gap-4">
+				<ChristmasTree />
+
 				<div className="w-full h-fit p-8 bg-primary rounded-xl flex flex-col gap-2 border border-secondary">
 					<h1 className="text-accent text-6xl max-xl:text-4xl font-extrabold">Hi!</h1>
 					<div className="text-light_text text-2xl max-xl:text-lg font-bold">
