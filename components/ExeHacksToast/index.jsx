@@ -82,7 +82,7 @@ export function ExeHacksToast() {
 					unoptimized
 				/>
 				<div className="exehacks-toast__copy">
-					<p>24h hackathon, 6-7 Feb, Exeter</p>
+					<p>24h hackathon, 6–7 March 2027, Exeter</p>
 					<Link href="https://exehacks.excs.uk" target="_blank" className="exehacks-toast__cta">
 						Apply / Learn more
 					</Link>
