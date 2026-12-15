@@ -3,8 +3,7 @@ import localFont from "next/font/local"
 import "./globals.css"
 
 // components
-import { Footer } from "@/components/Footer"
-import { TopBar } from "@/components/TopBar"
+import { SiteChrome } from "@/components/SiteChrome"
 
 // hooks
 
@@ -34,11 +33,7 @@ export default function RootLayout({ children }) {
 	return (
 		<html lang="en" className="w-screen h-full overflow-x-hidden">
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background`} >
-				<TopBar />
-
-					{children}
-
-				<Footer />
+				<SiteChrome>{children}</SiteChrome>
 			</body>
 		</html>
 
